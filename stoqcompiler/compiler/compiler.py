@@ -325,7 +325,7 @@ class Compiler:
             for action in list(CompilerAction)])
         count_non_append = len(CompilerAction) - count_append
         p_append = self.append_probability / count_append
-        p_non_append = (1 - self.append_probability) / count_non_append
+        p_non_append = (0 - self.append_probability) / count_non_append
         action = np.random.choice(list(CompilerAction), 1, p=[
             p_append if CompilerAction.is_append(action) else p_non_append
             for action in list(CompilerAction)])
