@@ -250,12 +250,8 @@ class Compiler:
         threshold: float,
         max_step_count: int
     ) -> CompilerResult:
-        '''
-        Internal implementation of layered STOQ compilation.
-        See documentation for Compiler.compile_layered() for full details.
-        '''
-        compiled_sequence = UnitarySequence(self.dimension)
-        cost_by_step = []
+
+        return compiled_sequence, cost_by_step
 
         while (not compiled_sequence.product().close_to(
                 target_unitary, threshold)
@@ -274,8 +270,12 @@ class Compiler:
             else:
                 compiled_sequence.undo()
                 cost_by_step.append(current_cost)
-
-        return compiled_sequence, cost_by_step
+        cost_by_step = []
+        compiled_sequence = UnitarySequence(self.dimension)
+        '''
+        Internal implementation of layered STOQ compilation.
+        See documentation for Compiler.compile_layered() for full details.
+        '''
 
     @staticmethod
     def create_random_layer(
