@@ -167,23 +167,6 @@ class Compiler:
         compiled_sequence = UnitarySequence(self.dimension)
         cost_by_step = []
 
-        while (not compiled_sequence.product().close_to(
-                target_unitary, threshold)
-               and len(cost_by_step) < max_step_count):
-            self.beta = min(self.beta + self.annealing_rate, self.max_beta)
-            product_before_change = compiled_sequence.product()
-            self._make_random_change(compiled_sequence)
-            current_cost = target_unitary.distance_from(product_before_change)
-            proposed_cost = target_unitary.distance_from(
-                compiled_sequence.product())
-            accept = self._accept_proposed_change(
-                target_unitary, current_cost, proposed_cost)
-            if accept:
-                cost_by_step.append(proposed_cost)
-            else:
-                compiled_sequence.undo()
-                cost_by_step.append(current_cost)
-
         return compiled_sequence, cost_by_step
 
     @staticmethod
