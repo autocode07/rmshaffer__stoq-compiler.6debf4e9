@@ -75,10 +75,6 @@ class Verification:
                 dimension, unitary_primitives, unitary_primitive_probabilities)
             random_sequence.append_last(new_sequence_entry)
 
-        # Skip inverse compilation if threshold or max_step_count is zero
-        if threshold == 0.0 or max_step_count == 0:
-            return CompilerResult(random_sequence, [], 0.0)
-
         # Calculate the product of this sequence and invert it
         target_unitary = random_sequence.product().inverse()
 
